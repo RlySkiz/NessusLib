@@ -1,4 +1,4 @@
----@class Event
+---@class Event: MetaClass
 ---@field private _logging boolean
 ---@field private New fun(name: string)
 Event = {
@@ -11,6 +11,7 @@ end
 
 --- Creates a new event channel and adds a default logging handler.
 --- @param name string The name of the new event channel.
+--- @return Channel
 function Event:GetOrCreate(name)
     if self[name] then
         __Warn("Event channel '" .. name .. "' already exists.")
@@ -28,6 +29,18 @@ function Event:GetOrCreate(name)
             __P(name .. " received:", event)
         end
     end)
+    return channel
 end
+
+ModEvent = Event:GetOrCreate("ModEvent")
+NetworkEvent = Event:GetOrCreate("NetworkEvent")
+-- ClientEvent = Event:GetOrCreate("ClientEvent")
+
+-- Example usage:
+-- ModEvent:Broadcast("MyEvent", "Hello, World!") -- "MyEvent" is the event name, "Hello, World!" is the payload
+-- ModEvent:SetHandler("MyEvent", function(...)
+--     local args = { ... }
+--     __P("Received event:", event, args[2])
+-- end)
 
 return Event

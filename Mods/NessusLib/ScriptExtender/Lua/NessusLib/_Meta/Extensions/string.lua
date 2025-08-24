@@ -81,3 +81,7 @@ end
 function string:isUpperCase()
     return self == self:upper()
 end
+
+function string:capitalize()
+    return string:gsub("^%l", string.upper)
+end

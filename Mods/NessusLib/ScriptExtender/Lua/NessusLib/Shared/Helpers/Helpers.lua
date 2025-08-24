@@ -1,6 +1,26 @@
 ---@class Helpers: MetaClass
 ---@field Format Format
 ---@field Math Math
+---@field CreateUUID fun():Guidn
+---@field CleanPrefix fun(uuid:string):string
+---@field TryToReserializeObject fun(srcObject:any, dstObject:any)
+---@field GetPropertyOrDefault fun(obj:any, propertyName:string, defaultValue:any)
+---@field isEven fun(n:integer):boolean
+---@field isOdd fun(n:integer):boolean
+---@field NotAllTrueOrFalse fun(data:table, bool:boolean):boolean
+---@field GetEveryoneThatIsRelevant fun():table
+---@field GetEntityName fun(e:EntityHandle):string
+---@field GetPlayerSummons fun():table
+---@field GetLocalControlledEntity fun():EntityHandle|nil
+---@field PeerToUserID fun(p:integer):integer
+---@field UserToPeerID fun(u:integer):integer
+---@field GetCurrentParty fun():table<string>|nil
+---@field GetAllClients fun():table
+---@field Dump fun(obj:any, requestedName:string)
+---@field OptionalDelay fun(func:function, delay:number|nil)
+---@field GetModInfo fun(moduleUUID:string):ModInfo
+---@field GetModName fun(moduleUUID:string):string
+---@field GetModAuthor fun(moduleUUID:string):string
 Helpers = _Class:Create("Helpers", nil, {
     Format = require("NessusLib.Shared.Helpers.Format.Format"),
     Math = require("NessusLib.Shared.Helpers.Math.Math")
@@ -11,15 +31,6 @@ function Helpers.CreateUUID()
     return string.gsub("xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx", "[xy]", function (c)
         return string.format("%x", c == "x" and Ext.Math.Random(0, 0xf) or Ext.Math.Random(8, 0xb))
     end)
-end
-
----Checks if a given string is a valid UUID (any UUID format, not just v4)
----@param uuid string
----@return boolean
-function Helpers.IsValidUUID(uuid)
-    local pattern = "^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$" --:deadge: lua
-    local match = string.match(uuid, pattern)
-    return type(match) == "string"
 end
 
 -- Function to clean the prefix and return only the ID
@@ -159,7 +170,7 @@ function Helpers.GetEntityName(e)
     elseif e.Uuid ~= nil then
         return e.Uuid.EntityUuid
     else
-        return NameGen:GenerateOrGet(e)
+        return Helpers.Format.NameGen:GenerateOrGet(e)
     end
 end
 

@@ -1,17 +1,21 @@
 ---@class Entity
+---@field StripNPC fun(self: Entity, keepUnderwear: boolean): table
+---@field RedressNPC fun(self: Entity, toBeRestored: table)
 local Entity = require("NessusLib.Shared.Classes.Entity._Meta")
 local Visual = require("NessusLib.Shared.Classes.Entity.Visual")
 
-function Entity:StripNPC()
+---@param keepUnderwear boolean - If true, the underwear will not be removed
+function Entity:StripNPC(keepUnderwear)
     if self:IsNPC() then
-        __P("striping ", self:UUID())
+        __P("Stripping ", self.Uuid)
         local removed = {}
     
-        for type,_ in pairs(Definitions.NPCEquipmentVisualSlots) do
-            
-            local removedEntry = Visual.removeVisualSetBySlot(entity, type)
-            table.insert(removed, removedEntry)
-            print("removing ", type)
+        for _,type in pairs(Definitions.NPCEquipmentVisualSlots) do
+            if not keepUnderwear and type == "Underwear" then
+                local removedEntry = Visual.removeVisualSetBySlot(entity, type)
+                table.insert(removed, removedEntry)
+                __P("Removing ", type)
+            end
         end
         Visual.Replicate(entity)
 
@@ -25,19 +29,20 @@ end
 function Entity:RedressNPC(toBeRestored)
     if Ext.IsServer() then
         for _,entry in pairs(toBeRestored) do
-            Visual.addVisualSetSlot(entity, entry)
+            Visual.addVisualSetSlot(self.Uuid, entry)
         end
 
-        Visual.Replicate(entity)
+        Visual.Replicate(self.Uuid)
 
-        Event:GetOrCreate("SendNPCDress"):Broadcast(self:UUID())
+        Event:GetOrCreate("SendNPCDress"):Broadcast(self.Uuid)
     elseif Ext.IsClient() then
-        Event:GetOrCreate("RequestNPCDress"):SendToServer(self:UUID())
+        Event:GetOrCreate("RequestNPCDress"):SendToServer(self.Uuid)
     end
 end
-Event:GetOrCreate("RequestNPCDress"):SetHandler(function()
-    Entity:RedressNPC()
-end)
+
+-- Event:GetOrCreate("RequestNPCDress"):SetHandler(function()
+--     Entity:RedressNPC()
+-- end)
 
 ----------------------------------------------------------------------------------------------------
 -- 

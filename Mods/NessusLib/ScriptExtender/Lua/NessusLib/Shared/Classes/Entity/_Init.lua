@@ -5,4 +5,5 @@ RequireFiles("NessusLib/Shared/Classes/Entity", {
     "CharacterCreation",
     "NPC",
     "Equipment",
+    "Transform",
 })

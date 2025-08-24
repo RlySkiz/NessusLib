@@ -1,4 +1,17 @@
 ---@class Math: MetaClass
+---@field DegreeToRadian fun(deg: number): number
+---@field RadianToDegree fun(rad: number): number
+---@field QuatToEuler fun(quat: vec4): vec3
+---@field distance_squared_3d fun(x1: number, y1: number, z1: number, x2: number, y2: number, z2: number): number
+---@field distance_squared_x fun(x1: number, x2: number): number
+---@field distance_squared_x_y fun(x1: number, y1: number, x2: number, y2: number): number
+---@field is_within_distance_3d fun(entityA: EntityHandle, entityB: EntityHandle, max_distance: number): boolean
+---@field is_within_distance_x fun(entityA: EntityHandle, entityB: EntityHandle, max_distance: number): boolean
+---@field is_within_distance_x_y fun(entityA: EntityHandle, entityB: EntityHandle, max_distance: number): boolean
+---@field is_farther_than_distance_3d fun(entityA: EntityHandle, entityB: EntityHandle, min_distance: number): boolean
+---@field is_farther_than_distance_x fun(entityA: EntityHandle, entityB: EntityHandle, min_distance: number): boolean
+---@field is_farther_than_distance_x_y fun(entityA: EntityHandle, entityB: EntityHandle, min_distance: number): boolean
+---@field is_within_tolerance_x_y fun(entityA: EntityHandle, entityB: EntityHandle, max_distance: number, y_tolerance_up: number, y_tolerance_down: number): boolean
 local Math = _Class:Create("Math", nil, {
 })
 

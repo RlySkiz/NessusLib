@@ -1,5 +1,3 @@
-local Helpers = require("NessusLib.Shared.Helpers._Init")
-
 --- A Norb original:tm:, handles the bulk of walking through a given path and resolve to a subobject value 
 --- @class ObjectPath
 --- @field Root EntityHandle|string
@@ -58,8 +56,6 @@ end
 function ObjectPath:HasProperties()
     local resolved = self:Resolve()
     if resolved then
-        -- local count = table.count(resolved)
-        -- SDebug("ObjectPath %s: %s properties", self.Path[#self.Path], count)
         return table.count(resolved) > 0
     else
         return false
@@ -73,7 +69,7 @@ end
 function ObjectPath:__tostring()
     local pathStr = ""
     for _, key in ipairs(self.Path) do
-        if type(key) == "number" or Helpers.Format.IsValidUUID(tostring(key)) then
+        if type(key) == "number" or IsValidUUID(tostring(key)) then
             pathStr = ("%s[%s]"):format(pathStr, tostring(key))
         else
             pathStr = ("%s.%s"):format(pathStr, tostring(key))
@@ -97,12 +93,10 @@ function ObjectPath:Contains(otherPath)
     if #self.Path < #otherPath.Path then
         return false
     end
-
     for i = 1, #self.Path do
         if self.Path[i] ~= otherPath.Path[i] then
             return false
         end
     end
-
     return true
 end

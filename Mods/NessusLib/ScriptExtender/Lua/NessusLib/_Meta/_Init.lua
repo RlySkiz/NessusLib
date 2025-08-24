@@ -8,11 +8,13 @@ function RequireFiles(path, files)
 end
 
 RequireFiles("NessusLib/_Meta/", {
+    "Extensions/_Init",
+    "GlobalHelpers",
+
     "Definitions",
     "MetaClass",
     "Debug",
     "ConsoleCommand",
     "Event",
-
-    "Extensions/_Init",
+    "UserVars",
 })

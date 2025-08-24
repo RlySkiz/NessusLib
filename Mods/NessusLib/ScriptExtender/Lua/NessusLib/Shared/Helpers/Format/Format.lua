@@ -1,4 +1,6 @@
 ---@class Format: MetaClass
+---@field public NameGen NameGen
+---@field public Sanitization Sanitization
 ---@field public NonEnglishCharMap table<string, string>
 ---@field public SanitizeFileName fun(str:string):string
 ---@field public StringsContainOne fun(str1:string, str2:string):boolean
@@ -22,8 +24,8 @@ function Format.StringToTable(str)
 end
 
 -- Takes a comma separated string and returns a table of the single entries
--- Example:  "Straight, Lesbian, Vaginal, Anal" returns
--- {"Straight","Lesbian","Vaginal","Anal"}
+-- Example:  "Apple, Orange, Banana, Pear" returns
+-- {"Apple","Orange","Banana","Pear"}
 ---@param str string
 ---@return table
 function Format.StringToTable_OLD(str)

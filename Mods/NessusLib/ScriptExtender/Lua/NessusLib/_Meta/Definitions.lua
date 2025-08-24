@@ -36,11 +36,11 @@ Definitions.EquipmentSlots = {
 }
 
 Definitions.NPCEquipmentVisualSlots = {
-    ["Footwear"] = true,
-    ["Body"] = true,
-    ["Gloves"] = true,
-    ["Cloak"] = true,
-    ["Underwear"] = true
+    Footwear = "Footwear",
+    Body = "Body",
+    Gloves = "Gloves",
+    Cloak = "Cloak",
+    Underwear = "Underwear",
 }
 
 Definitions.Race = {

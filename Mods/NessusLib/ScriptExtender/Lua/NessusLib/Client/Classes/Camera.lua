@@ -1,4 +1,4 @@
----@class Camera: MetaClass
+---@class Camera: Class
 ---@field SnapCameraTo fun(entity:EntityHandle)
 local Camera = _Class:Create("Camera", nil, {
 })

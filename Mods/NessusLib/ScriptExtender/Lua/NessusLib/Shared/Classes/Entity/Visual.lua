@@ -2,40 +2,27 @@
 local Entity = require("NessusLib.Shared.Classes.Entity._Meta")
 
 ---@class Visual: MetaClass
+---@field Replicate fun(entity:EntityHandle, delay:number|nil):void
 local Visual = _Class:Create("Visual", nil, {
-    
 })
 
-function Entity:GetVisual()
-    return Visual.new()
-end
-
-function Visual.new()
-    local instance = setmetatable({}, Visual)
-    return instance
-end
-
--- When using the "Better" functions, replication has to be called manuall
+-- When using the "Better" functions, replication has to be called manually
 -- This reduces flickering when adding multiple visuals at once 
 -- If a lot of changes are made, especially when having to add components to 
 -- shapeshifted entitys, sometimes a timer before replication is necessary
 ---@param entity EntityHandle 
 ---@param delay number|nil -- numer in ms
 function Visual.Replicate(entity, delay)
-
 	delay = delay or nil
 
-    local function func()
+    Helpers.OptionalDelay(function()
         entity:Replicate("CharacterCreationAppearance")
         entity:Replicate("GameObjectVisual")
-    end
-
-    Helper.OptionalDelay(func, delay)
+    end, delay)
 end
 
 
-
--- I kept the typo for consistency, and because it's funny
+-- Kept the typo for consistency, and because it's funny
 ---@param entity EntityHandle  - uuid
 ---@param visual string - uuid
 function Visual.BetterRemoveVisualOvirride(entity, visual)
@@ -57,10 +44,8 @@ end
 ---@param visual string - uuid
 ---@param delay number|nil -- numer in ms
 function Visual.BetterAddVisualOverride(entity, visual, delay)
-
-
-    local function func()
-
+    delay = delay or nil
+    Helpers.OptionalDelay(function()
         local visuals = {}
 
         for _, entry in pairs(entity.CharacterCreationAppearance.Visuals) do
@@ -69,10 +54,7 @@ function Visual.BetterAddVisualOverride(entity, visual, delay)
 
         table.insert(visuals, visual)
         entity.CharacterCreationAppearance.Visuals = visuals
-    end
-
-    Helper.OptionalDelay(func, delay)
-
+    end, delay)
 end
 
 
@@ -365,9 +347,9 @@ function Visual.getPermittedVisual(entity, allVisual, visualType, filter, usePar
 
 		local G = Ext.StaticData.Get(visual, visualType)
 
-		local gbt = Helper.GetPropertyOrDefault(G, "BodyType", bt)
-		local gbs = Helper.GetPropertyOrDefault(G, "BodyShape", bs)
-		local gru = Helper.GetPropertyOrDefault(G, "RaceUUID", race)
+		local gbt = Helpers.GetPropertyOrDefault(G, "BodyType", bt)
+		local gbs = Helpers.GetPropertyOrDefault(G, "BodyShape", bs)
+		local gru = Helpers.GetPropertyOrDefault(G, "RaceUUID", race)
 
 		if not filter then
 			gru = race

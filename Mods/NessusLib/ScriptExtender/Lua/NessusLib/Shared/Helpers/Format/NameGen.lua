@@ -1,4 +1,3 @@
---- Global name generator for unnamed entities
 ---@class NameGen
 ---@field Adjectives string[]
 ---@field Nouns string[]

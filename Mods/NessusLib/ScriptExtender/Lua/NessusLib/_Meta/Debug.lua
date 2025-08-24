@@ -13,7 +13,7 @@
 ---@field MaxDepth integer
 ---@field RunningHue integer
 Debug = _Class:Create("Debug", nil, {
-    Prefix = "NessusLib",
+    Prefix = MODNAME,
     Machine = Ext.IsServer() and "S" or "C",
     Beautify = true,
     StringifyInternalTypes = true,
@@ -218,15 +218,24 @@ function Debug:RunningRainbowPrint(data, depth, includeTime)
     Ext.Utils.Print(full)
 end
 
+-- Custom assert function 
+function Debug:Assert(condition, message)
+    if not condition then
+        -- Log the failure using __Warn
+        self:PrintWarning(message)
+    end
+end
+
 -- Create a new Debug object with your mods Name when using this Lib
 -- Debug = Debug:New{Prefix = MODNAME, ApplyColor = true}
 
 -- Short hand functions
 function __P(...) Debug:SetFontColor(58, 183, 255) Debug:Print(...) end
-function __Debug(...) Debug:SetFontColor(216, 106, 189) Debug:PrintDebug(...) end
-function __Warn(...) Debug:SetFontColor(221, 116, 18) Debug:PrintWarning(...) end
 function __D(...) Debug:SetFontColor(37, 161, 85) Debug:Dump(...) end
 function __DS(...) Debug:SetFontColor(241, 177, 225) Debug:Dump(..., true) end
 function __DA(...) Debug:DumpArray(...) end
+function __Warn(...) Debug:SetFontColor(221, 116, 18) Debug:PrintWarning(...) end
+function __Debug(...) Debug:SetFontColor(216, 106, 189) Debug:PrintDebug(...) end
+function __assert(...) Debug:Assert(...) end
 -- function __RP(...) Debug:RunningRainbowPrint(..., 12, false) end
 -- function __RPS(...) Debug:RunningRainbowPrint(..., 1, false) end

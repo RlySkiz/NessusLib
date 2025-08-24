@@ -1,16 +1,24 @@
-
 ---@class ConsoleCommand: MetaClass
 ---@field private _prefix string
 ---@field private _consoleCommands table<string, string>
----@field SetPrefix fun(prefix:string)
----@field New fun(name:string, fn:function, info:string)
+---@field SetPrefix fun(self: ConsoleCommand, prefix:string|nil)
+---@field New fun(self: ConsoleCommand, name:string, fn:function, info:string)
 ---@field GetAll fun():table<string, string>
 ConsoleCommand = _Class:Create("ConsoleCommand", nil, {
-    _prefix = "NessusLib",
+    _prefix = MODNAME,
     _consoleCommands = {}
 })
 
-function ConsoleCommand.SetPrefix(prefix)
+---@param prefix string
+function ConsoleCommand:SetPrefix(prefix)
+    local prefix = prefix or nil
+    if prefix == nil then
+        prefix = ""
+    end
+    if type(prefix) ~= "string" then
+        __Warn("Prefix must be a string")
+        return
+    end
     ConsoleCommand._prefix = prefix
 end
 
@@ -20,7 +28,7 @@ local function getFunctionName()
     if info and info.name then
         return info.name
     end
-    return "anonymous"
+    return "Unknown"
 end
 
 function ConsoleCommand:New(name, fn, info)
@@ -33,8 +41,20 @@ function ConsoleCommand:New(name, fn, info)
         return
     end
 
-    local prefix = "!" .. tostring(self._prefix) .. "."
-    local cmdName = prefix .. name
+    local prefix
+    local cmdName
+    if self._prefix and self._prefix:endsWith(".") then
+        prefix = self._prefix
+        prefix = prefix:sub(1, -2) -- Remove trailing period
+        prefix = tostring(self._prefix) .. "."
+        cmdName = prefix .. name
+    elseif self._prefix == nil or self._prefix and self._prefix == "" then
+        cmdName = name
+    else
+        prefix = self._prefix
+        cmdName = prefix .. name
+    end
+
     if self._consoleCommands[cmdName] then
         __Warn("Console command already exists: " .. cmdName)
         return
@@ -53,6 +73,8 @@ function ConsoleCommand.GetAll()
     return ConsoleCommand._consoleCommands
 end
 
+ConsoleCommand:SetPrefix()
 ConsoleCommand:New("Help", ConsoleCommand.GetAll, "Dumps every available console command")
+ConsoleCommand:SetPrefix(MODNAME)
 
 return ConsoleCommand
