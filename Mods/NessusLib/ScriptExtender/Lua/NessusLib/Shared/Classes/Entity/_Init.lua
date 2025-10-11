@@ -1,4 +1,4 @@
-RequireFiles("NessusLib/Shared/Classes/Entity", {
+RequireFiles("NessusLib/Shared/Classes/Entity/", {
     "_Meta",
     
     "Visual",

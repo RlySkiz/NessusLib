@@ -1,4 +1,4 @@
-RequireFiles("Shared/Helpers/", {
+RequireFiles("NessusLib/Shared/Helpers/", {
     "Helpers",
 
     "Lookups/_Init",

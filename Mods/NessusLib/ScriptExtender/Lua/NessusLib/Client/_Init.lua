@@ -1,4 +1,4 @@
 RequireFiles("NessusLib/Client/", {
-    "Helpers/_Init",
+    --"Helpers/_Init",
     "Classes/_Init",
 })

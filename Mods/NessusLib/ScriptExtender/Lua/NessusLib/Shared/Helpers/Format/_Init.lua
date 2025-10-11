@@ -1,3 +1,3 @@
-RequireFiles("Shared/Helpers/Format", {
+RequireFiles("NessusLib/Shared/Helpers/Format/", {
     "Format",
 })

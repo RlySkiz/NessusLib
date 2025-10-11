@@ -1,3 +1,3 @@
-RequireFiles("Shared/Helpers/Lookups", {
+RequireFiles("NessusLib/Shared/Helpers/Lookups/", {
     "TagsAndFlags",
 })

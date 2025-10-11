@@ -1,6 +1,6 @@
 ---@class Entity: MetaClass
 ---@field _entity EntityHandle
-local Entity = _Class:Create("Entity", nil, {
+Entity = _Class:Create("Entity", nil, {
 })
 
 local EntityMeta = {
@@ -14,6 +14,8 @@ local EntityMeta = {
 ---@return Entity - The wrapped entity with custom methods
 function Entity.Get(uuidOrHandle)
     local entity
+
+    assert(uuidOrHandle, __Warn("input uuidOrHandle of Entity.Get(uuidOrHandle) is empty"))
 
     -- Check if input is a valid UUID
     if type(uuidOrHandle) == "string" and Helpers.IsValidUUID(uuidOrHandle) then
@@ -180,5 +182,21 @@ if Ext.IsServer() then
 elseif Ext.IsClient() then
 
 end
+
+-- local Entity = Mods.NessusLib.Entity
+-- function doSomething(uuid)
+--     Visual.Strip(uuid)
+--     local Entity = Ext.Entity.Get(uuid)
+    
+--     local e = Entity.Get(uuid)
+--     e:Strip()
+--     e:Teleport(x,y,z)
+--     e:Walkthrough(true)
+--     wait(5)
+--     e:Redress()
+--     e:Teleport(oldPos)
+--     e:Walkthrough(false)
+
+
 
 return Entity

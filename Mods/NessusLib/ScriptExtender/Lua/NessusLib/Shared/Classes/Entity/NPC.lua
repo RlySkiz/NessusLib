@@ -160,59 +160,57 @@ function NPC.RestoreNudity()
 end
 
 
-UIEvents.RequestStripNPC:SetHandler(function (payload)
-    local entity = Ext.Entity.Get(payload.uuid)
-    if not entity then
-        Debug.Print(payload.uuid .. " is not an entity")
-    end
+-- UIEvents.RequestStripNPC:SetHandler(function (payload)
+--     local entity = Ext.Entity.Get(payload.uuid)
+--     if not entity then
+--         Debug.Print(payload.uuid .. " is not an entity")
+--     end
 
-    local clothes = NPC.StripNPC(entity)
-    -- safeguarding against overwriting the saved things with an empty table
-    -- in case users strip twice
+--     local clothes = NPC.StripNPC(entity)
+--     -- safeguarding against overwriting the saved things with an empty table
+--     -- in case users strip twice
 
-    local hasEmpty = false
-    -- _D(clothes)
-    for _,entry in pairs(clothes[1])do
-        if (entry.uuid == "") then
-            hasEmpty = true
-        end
-    end
+--     local hasEmpty = false
+--     -- _D(clothes)
+--     for _,entry in pairs(clothes[1])do
+--         if (entry.uuid == "") then
+--             hasEmpty = true
+--         end
+--     end
 
-    if hasEmpty == false then
-        SexUserVars.SetNPCClothes(clothes, entity)
-    end
-
-
-end)
+--     if hasEmpty == false then
+--         SexUserVars.SetNPCClothes(clothes, entity)
+--     end
+-- end)
 
 
 
-UIEvents.RequestDressNPC:SetHandler(function (payload)
-    local entity = Ext.Entity.Get(payload.uuid)
-    if not entity then
-        Debug.Print(payload.uuid .. " is not an entity")
-    end
+-- UIEvents.RequestDressNPC:SetHandler(function (payload)
+--     local entity = Ext.Entity.Get(payload.uuid)
+--     if not entity then
+--         Debug.Print(payload.uuid .. " is not an entity")
+--     end
 
-    local clothes = SexUserVars.GetNPCClothes(entity)
+--     local clothes = SexUserVars.GetNPCClothes(entity)
 
-    if not clothes then
-        print("no clothes saved for ", entity.Uuid.EntityUuid)
-        return
-    end
+--     if not clothes then
+--         print("no clothes saved for ", entity.Uuid.EntityUuid)
+--         return
+--     end
 
-    NPC.Redress(entity, clothes)
-    SexUserVars.SetNPCClothes(nil, entity)
-end)
+--     NPC.Redress(entity, clothes)
+--     SexUserVars.SetNPCClothes(nil, entity)
+-- end)
 
 
-UIEvents.RequestGiveGenitalsNPC:SetHandler(function(payload)
-    local uuid = payload.uuid
-    local entity = Ext.Entity.Get(uuid)
-    NPC.GiveGenitals(entity)
-end) 
+-- UIEvents.RequestGiveGenitalsNPC:SetHandler(function(payload)
+--     local uuid = payload.uuid
+--     local entity = Ext.Entity.Get(uuid)
+--     NPC.GiveGenitals(entity)
+-- end) 
     
-UIEvents.RequestRemoveGenitalsNPC:SetHandler(function(payload)
-    local uuid = payload.uuid
-    local entity = Ext.Entity.Get(uuid)
-    NPC.RemoveGenitals(entity)
-end)
+-- UIEvents.RequestRemoveGenitalsNPC:SetHandler(function(payload)
+--     local uuid = payload.uuid
+--     local entity = Ext.Entity.Get(uuid)
+--     NPC.RemoveGenitals(entity)
+-- end)

@@ -1,3 +1,5 @@
-RequireFiles("NessusLib/Client/Classes", {
+RequireFiles("NessusLib/Client/Classes/", {
+    "Noesis",
+    "Imgui",
     "Camera",
 })

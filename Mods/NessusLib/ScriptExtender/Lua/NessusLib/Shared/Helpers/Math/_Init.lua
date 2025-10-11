@@ -1,3 +1,3 @@
-RequireFiles("Shared/Helpers/Math", {
+RequireFiles("NessusLib/Shared/Helpers/Math/", {
     "Math",
 })
