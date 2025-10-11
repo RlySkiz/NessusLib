@@ -3,9 +3,6 @@
 local Color = _Class:Create("Color", nil, {
 })
 
-
-
-
 --- Create a table for the RGBA values, normalized to 0-1
 --- This is useful because of syntax highlighting that is not present when typing a table directly
 ---@param r number
@@ -17,9 +14,6 @@ local Color = _Class:Create("Color", nil, {
 function Helpers.Color.NormalizedRGBA(r, g, b, a)
     return { r / 255, g / 255, b / 255, a }
 end
-
-
-
 
 ---@param hex string
 ---@param alpha number? 0.0-1.0
@@ -47,8 +41,6 @@ function Helpers.Color.HexToRGBA(hex, alpha)
     return {r,g,b,alpha}
 end
 
-
-
 ---normalized version of HexToRGBA
 ---@param hex string
 ---@param alpha number
@@ -57,6 +49,5 @@ function Helpers.Color.HexToNormalizedRGBA(hex, alpha)
     local h = Helpers.Color.HexToRGBA(hex, alpha)
     return Helpers.Color.NormalizedRGBA(h[1], h[2], h[3], h[4])
 end
-
 
 return Color

@@ -1,3 +1,6 @@
 RequireFiles("NessusLib/Client/Classes/Imgui", {
-    "Imgui"
+    "Imgui",
+    "Combo",
+    "Popup",
+    "Themes/_Init",
 })
